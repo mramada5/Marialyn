@@ -1,0 +1,65 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Booking History - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 overflow-hidden">
+            <div class="card-header bg-gradient p-4 text-white" style="background: linear-gradient(135deg, #4056a1 0%, #6c7ae0 100%);">
+                <h2 class="mb-1">Booking History</h2>
+                <p class="mb-0 text-white-75">Track your scheduled sessions, see booking status, and manage completed lessons from one place.</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4 d-flex flex-wrap gap-2">
+                    <a href="?status=" class="btn btn-sm btn-outline-secondary">All</a>
+                    <a href="?status=pending" class="btn btn-sm btn-outline-warning">Pending</a>
+                    <a href="?status=accepted" class="btn btn-sm btn-outline-success">Accepted</a>
+                    <a href="?status=rejected" class="btn btn-sm btn-outline-danger">Rejected</a>
+                    <a href="?status=completed" class="btn btn-sm btn-outline-primary">Completed</a>
+                    <a href="?status=cancelled" class="btn btn-sm btn-outline-dark">Cancelled</a>
+                </div>
+                {% if bookings %}
+                    <div class="row gy-3">
+                        {% for booking in bookings %}
+                            <div class="col-12">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h5 class="mb-2">{{ booking.tutor.user.get_full_name|default:booking.tutor.user.username }}</h5>
+                                            <p class="mb-1 text-muted">{{ booking.booking_date }} · {{ booking.start_time }} · {{ booking.duration_minutes }} minutes</p>
+                                            <p class="mb-0 text-sm">Status: 
+                                                <span class="badge 
+                                                    {% if booking.status == 'pending' %}bg-warning text-dark
+                                                    {% elif booking.status == 'accepted' %}bg-success
+                                                    {% elif booking.status == 'completed' %}bg-primary
+                                                    {% elif booking.status == 'rejected' %}bg-danger
+                                                    {% elif booking.status == 'cancelled' %}bg-dark
+                                                    {% else %}bg-secondary{% endif %}">
+                                                    {{ booking.status|capfirst }}
+                                                </span>
+                                            </p>
+                                        </div>
+                                        <div class="text-end">
+                                            <a href="{% url 'booking_detail' booking.id %}" class="btn btn-sm btn-outline-primary mb-2">View details</a>
+                                            {% if booking.status == 'accepted' %}
+                                                <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-sm btn-danger">Cancel session</a>
+                                            {% elif booking.status == 'completed' and not booking.has_review %}
+                                                <a href="{% url 'booking_detail' booking.id %}" class="btn btn-sm btn-success">Rate Tutor</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-secondary mb-0" role="alert">
+                        No bookings were found for this filter. Try another status or return to your dashboard to book a new session.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

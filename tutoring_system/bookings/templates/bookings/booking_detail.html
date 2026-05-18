@@ -1,0 +1,51 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Booking Detail - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4 mb-4">
+            <h2>Booking Details</h2>
+            <p class="text-muted">Tutor: {{ booking.tutor.user.get_full_name|default:booking.tutor.user.username }}</p>
+            <p>Date: <strong>{{ booking.booking_date }}</strong></p>
+            <p>Time: <strong>{{ booking.start_time }}</strong></p>
+            <p>Duration: <strong>{{ booking.duration_minutes }} minutes</strong></p>
+            <p>Status: <strong>{{ booking.status|capfirst }}</strong></p>
+            {% if booking.rejection_reason %}
+                <p><strong>Rejection Reason:</strong> {{ booking.rejection_reason }}</p>
+            {% endif %}
+            <p>Notes: <em>{{ booking.notes|default:'No notes provided.' }}</em></p>
+        </div>
+        {% if booking.status == 'completed' and request.user == booking.student %}
+            {% if has_review %}
+                <div class="card p-4 mb-4">
+                    <h3>Your Review</h3>
+                    <p><strong>Rating:</strong> {{ review.rating }} / 5</p>
+                    <p><strong>Feedback:</strong> {{ review.comment|default:'No feedback provided.' }}</p>
+                </div>
+            {% else %}
+                <div class="card p-4 mb-4">
+                    <h3>Rate Your Session</h3>
+                    <p class="text-muted">Your lesson is complete. Share a rating and feedback with your tutor.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ review_form.as_p }}
+                        <button type="submit" class="btn btn-success">Submit Rating</button>
+                    </form>
+                </div>
+            {% endif %}
+        {% endif %}
+        {% if is_tutor %}
+            <div class="card p-4">
+                <h3>Update Booking Status</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Save Status</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

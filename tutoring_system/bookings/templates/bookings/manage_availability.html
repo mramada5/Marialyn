@@ -1,0 +1,38 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Manage Availability - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card p-4">
+            <h3>Add Availability</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Add Slot</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-4">
+            <h3>Current Availability</h3>
+            {% if availability_slots %}
+                <ul class="list-group list-group-flush">
+                    {% for availability in availability_slots %}
+                        <li class="list-group-item">
+                            <strong>{{ availability.get_day_of_week_display }}</strong>
+                            <span class="text-muted">{{ availability.start_time }} - {{ availability.end_time }}</span>
+                            {% if not availability.is_available %}
+                                <span class="badge bg-danger ms-2">Unavailable</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No availability added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block title %}Tutoring System Admin | {{ title }}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Tutoring System Admin</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+    <div class="custom-admin-banner">
+        <p>Colorful admin dashboard for the Online Tutoring Booking Management System.</p>
+    </div>
+    {{ block.super }}
+{% endblock %}

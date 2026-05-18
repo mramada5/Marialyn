@@ -1,0 +1,30 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Manage Bookings - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card p-4">
+            <h2>Booking Requests</h2>
+            {% if bookings %}
+                <div class="list-group">
+                    {% for booking in bookings %}
+                        <a href="{% url 'booking_detail' booking.id %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ booking.student.get_full_name|default:booking.student.username }}</strong>
+                                    <p class="mb-1 text-muted">{{ booking.booking_date }} at {{ booking.start_time }} ({{ booking.duration_minutes }} mins)</p>
+                                </div>
+                                <span class="badge bg-warning text-dark">{{ booking.status|capfirst }}</span>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">There are no booking requests right now.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

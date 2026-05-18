@@ -1,0 +1,67 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}{{ tutor.user.get_full_name|default:tutor.user.username }} - Tutor Profile{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4 mb-4">
+            <div class="d-flex align-items-center">
+                <div class="me-4">
+                    {% if tutor.profile_picture %}
+                        <img src="{{ tutor.profile_picture.url }}" class="rounded-circle" width="110" height="110" alt="Tutor profile picture">
+                    {% else %}
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:110px;height:110px;">T</div>
+                    {% endif %}
+                </div>
+                <div>
+                    <h2>{{ tutor.user.get_full_name|default:tutor.user.username }}</h2>
+                    <p class="text-muted">{{ tutor.bio }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-4 mb-4">
+            <h4>Tutor Details</h4>
+            <p><strong>Primary Subject:</strong> {{ tutor.get_subject_display }}</p>
+            <p><strong>All Subjects:</strong> {{ tutor.get_all_subjects_display }}</p>
+            <p><strong>Hourly Rate:</strong> ${{ tutor.hourly_rate }}</p>
+            <p><strong>Experience Level:</strong> {{ tutor.get_experience_level_display }}</p>
+            <p><strong>Average Rating:</strong> {{ average_rating }}/5 from {{ review_count }} reviews</p>
+        </div>
+        <div class="card p-4">
+            <h4>Availability</h4>
+            {% if availability %}
+                <ul class="list-group list-group-flush">
+                    {% for slot in availability %}
+                        <li class="list-group-item">
+                            {{ slot.get_day_of_week_display }}: {{ slot.start_time }} - {{ slot.end_time }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No availability listed yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 mb-4">
+            <h4>Booking</h4>
+            <a href="{% url 'book_tutor' tutor.id %}" class="btn btn-primary w-100">Book a Session</a>
+        </div>
+        <div class="card p-4">
+            <h4>Reviews</h4>
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div class="mb-3">
+                        <strong>{{ review.student.get_full_name|default:review.student.username }}</strong>
+                        <p class="mb-1">Rating: {{ review.rating }}/5</p>
+                        <p>{{ review.comment|default:'No comment provided.' }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No reviews yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

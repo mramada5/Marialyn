@@ -1,0 +1,77 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Tutor Dashboard - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card p-4">
+            <h2>Welcome, {{ user.get_full_name|default:user.username }}</h2>
+            <p class="text-muted">Manage your availability and booking requests from students.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h5>Total Pending</h5>
+            <p class="display-5 text-warning">{{ pending_count }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h5>Accepted</h5>
+            <p class="display-5 text-success">{{ accepted_count }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h5>Completed</h5>
+            <p class="display-5 text-primary">{{ completed_count }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h4>Pending Booking Requests</h4>
+            {% if pending_bookings %}
+                <ul class="list-group list-group-flush">
+                    {% for booking in pending_bookings %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ booking.student.get_full_name|default:booking.student.username }}</strong>
+                                <span class="text-muted">on {{ booking.booking_date }} at {{ booking.start_time }}</span>
+                            </div>
+                            <a href="{% url 'booking_detail' booking.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No pending requests right now.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 mb-4">
+            <h4>What Tutors Can Do</h4>
+            <ul class="list-unstyled">
+                <li>• Register and create a tutor account with secure login/logout.</li>
+                <li>• Create and update tutor profile information, including qualifications and experience.</li>
+                <li>• Set and manage tutoring availability schedules.</li>
+                <li>• Receive booking requests from students and parents.</li>
+                <li>• Accept or decline requests and suggest alternative schedules.</li>
+                <li>• View ratings and feedback, then update your profile and availability.</li>
+            </ul>
+        </div>
+        <div class="card p-4">
+            <h4>Quick Actions</h4>
+            <a class="btn btn-primary w-100 mb-2" href="{% url 'manage_availability' %}">Manage Availability</a>
+            <a class="btn btn-secondary w-100 mb-2" href="{% url 'edit_tutor_profile' %}">Edit Tutor Profile</a>
+            <a class="btn btn-info w-100" href="{% url 'manage_bookings' %}">Review Bookings</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

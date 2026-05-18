@@ -1,0 +1,78 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Edit Tutor Profile - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2>Edit Tutor Profile</h2>
+            <p class="text-muted">Update your subject, hourly rate, and bio.</p>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_subject" class="form-label">Subject</label>
+                    {{ form.subject }}
+                    {% if form.subject.errors %}
+                        <div class="text-danger small">{{ form.subject.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="id_subjects" class="form-label mb-0">Subjects</label>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="selectAllSubjects()">Select all subjects</button>
+                    </div>
+                    {{ form.subjects }}
+                    {% if form.subjects.help_text %}
+                        <div class="form-text">{{ form.subjects.help_text }}</div>
+                    {% endif %}
+                    {% if form.subjects.errors %}
+                        <div class="text-danger small">{{ form.subjects.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_bio" class="form-label">Bio</label>
+                    {{ form.bio }}
+                    {% if form.bio.errors %}
+                        <div class="text-danger small">{{ form.bio.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_hourly_rate" class="form-label">Hourly rate</label>
+                        {{ form.hourly_rate }}
+                        {% if form.hourly_rate.errors %}
+                            <div class="text-danger small">{{ form.hourly_rate.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_experience_level" class="form-label">Experience level</label>
+                        {{ form.experience_level }}
+                        {% if form.experience_level.errors %}
+                            <div class="text-danger small">{{ form.experience_level.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="id_profile_picture" class="form-label">Profile picture</label>
+                    {{ form.profile_picture }}
+                    {% if form.profile_picture.errors %}
+                        <div class="text-danger small">{{ form.profile_picture.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectAllSubjects() {
+        const subjectsSelect = document.getElementById('id_subjects');
+        if (!subjectsSelect) return;
+        for (let option of subjectsSelect.options) {
+            option.selected = true;
+        }
+    }
+</script>
+{% endblock %}

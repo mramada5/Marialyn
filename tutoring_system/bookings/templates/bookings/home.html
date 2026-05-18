@@ -1,0 +1,153 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Home - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="hero-section p-5">
+            <div class="hero-content">
+                <span class="hero-badge">Fast access • Student-friendly • Tutor-ready</span>
+                <h1 class="display-4 fw-bold">ONLINE TUTORING BOOKING MANAGEMENT SYSTEM</h1>
+                <p class="lead">Connect with qualified tutors for personalized learning experiences.</p>
+                {% if not user.is_authenticated %}
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <a class="btn btn-primary btn-lg" href="{% url 'register_choice' %}" role="button">Register Now</a>
+                        <a class="btn btn-outline-light btn-lg" href="{% url 'login' %}" role="button">Login</a>
+                    </div>
+                {% else %}
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        {% if not is_tutor %}
+                            <a class="btn btn-primary btn-lg" href="{% url 'tutor_listing' %}" role="button">Find Tutors</a>
+                        {% else %}
+                            <a class="btn btn-primary btn-lg" href="{% url 'tutor_dashboard' %}" role="button">Tutor Dashboard</a>
+                        {% endif %}
+                        <a class="btn btn-outline-light btn-lg" href="{% url 'dashboard' %}" role="button">My Dashboard</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Core Features -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Active Tutors</h5>
+                <p class="display-4 text-primary">{{ total_tutors }}</p>
+                <p class="card-text">Qualified professionals ready to help</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Completed Sessions</h5>
+                <p class="display-4 text-success">{{ total_bookings }}</p>
+                <p class="card-text">Successful tutoring sessions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Subjects Offered</h5>
+                <p class="display-4 text-info">13+</p>
+                <p class="card-text">Wide range of subjects</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row my-5">
+    <div class="col-lg-12">
+        <h2 class="text-center mb-4">A Smarter Tutoring Platform for Every User</h2>
+        <p class="text-center text-muted">Students, parents, tutors, and administrators each have a powerful and intuitive workflow designed around booking, scheduling, and tracking successful learning sessions.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">👨‍🎓 Students & Parents</h5>
+                <ul class="list-unstyled">
+                    <li>• Register and create accounts securely</li>
+                    <li>• Search tutors by subject, grade, specialization, or availability</li>
+                    <li>• View tutor qualifications, experience, and ratings</li>
+                    <li>• Book sessions with preferred dates and times</li>
+                    <li>• Reschedule or cancel bookings and view session history</li>
+                    <li>• Receive booking confirmations, reminders, and cancellations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">👨‍🏫 Tutors</h5>
+                <ul class="list-unstyled">
+                    <li>• Register and create tutor accounts securely</li>
+                    <li>• Build and update tutor profiles with qualifications and experience</li>
+                    <li>• Set and manage availability schedules</li>
+                    <li>• Receive and respond to booking requests</li>
+                    <li>• Suggest alternative schedules when needed</li>
+                    <li>• View ratings and feedback to improve your services</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🛡️ Administrators</h5>
+                <ul class="list-unstyled">
+                    <li>• Log in to the administrator dashboard</li>
+                    <li>• Manage student, parent, guardian, and tutor accounts</li>
+                    <li>• Review and approve tutor registrations</li>
+                    <li>• Monitor bookings, ratings, and feedback</li>
+                    <li>• Update, suspend, or remove user accounts when necessary</li>
+                    <li>• Generate reports and send announcements to users</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Getting Started Section -->
+<div class="row my-5">
+    <div class="col-lg-12">
+        <h2 class="text-center mb-4">How It Works</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">1. Register</h5>
+                <p class="card-text">Sign up as a student or tutor. Complete your profile with your information.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">2. Connect</h5>
+                <p class="card-text">Students find tutors. Tutors manage their availability and bookings.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">3. Learn</h5>
+                <p class="card-text">Complete sessions and leave reviews. Track your learning progress.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

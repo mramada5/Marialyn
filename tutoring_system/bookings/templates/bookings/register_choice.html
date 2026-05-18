@@ -1,0 +1,37 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Register - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Create your account</h2>
+            <p class="text-muted">Choose the role that matches your learning or teaching goals.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card auth-card p-4 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🎓 Student / Parent</h5>
+                        <p class="card-text text-muted">Access tutors, book sessions, and monitor your learning progress.</p>
+                        <a href="{% url 'student_register' %}" class="btn btn-primary btn-block w-100">Student Register</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card auth-card p-4 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">👨‍🏫 Tutor</h5>
+                        <p class="card-text text-muted">Create a profile, manage availability, and receive booking requests.</p>
+                        <a href="{% url 'tutor_register' %}" class="btn btn-success btn-block w-100">Tutor Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <p class="text-muted mb-0">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

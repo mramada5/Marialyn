@@ -1,0 +1,56 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Tutor Listing - Online Tutoring Booking System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card p-4">
+            <h2>Find a Tutor</h2>
+            <form method="post" class="row gy-2 gx-3 align-items-center mt-3">
+                {% csrf_token %}
+                <div class="col-md-4">
+                    {{ form.subject.label_tag }}
+                    {{ form.subject }}
+                </div>
+                <div class="col-md-5">
+                    {{ form.search.label_tag }}
+                    {{ form.search }}
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% if tutors %}
+        {% for tutor in tutors %}
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <div class="card-body">
+                        <h4 class="card-title">{{ tutor.user.get_full_name|default:tutor.user.username }}</h4>
+                        <p class="text-muted">Subjects: {{ tutor.get_all_subjects_display }} • {{ tutor.get_experience_level_display }}</p>
+                        <p>{{ tutor.bio|truncatechars:120 }}</p>
+                        <p><strong>${{ tutor.hourly_rate }}</strong> / hour</p>
+                        <p>Availability: {{ tutor.availability.count }} slot(s)</p>
+                        <p>Rating: {{ tutor.get_average_rating }} / 5 ({{ tutor.get_review_count }})</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'tutor_profile' tutor.id %}" class="btn btn-outline-primary w-100 mb-2">View Profile</a>
+                        <a href="{% url 'book_tutor' tutor.id %}" class="btn btn-primary w-100">Book Session</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-md-12">
+            <div class="card p-4">
+                <p class="text-muted">No tutors are available at this time.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

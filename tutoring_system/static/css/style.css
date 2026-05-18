@@ -1,0 +1,25 @@
+body {
+    background-color: #f7f8fc;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+.btn-primary, .btn-success, .btn-danger {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.22);
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+footer.footer {
+    background: #1f2937;
+}
+
+footer.footer p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+}
